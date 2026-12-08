@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1d342b">
+    <title>Bibliography | Reference Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="navbar.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- navbar.js builds the shared header and page navigation here. -->
+    <div id="site-nav"></div>
+
+    <main id="main-content" class="page-content">
+        <!-- The count and saved-reference cards are populated from browser storage by app.js. -->
+        <div class="page-heading">
+            <div>
+                <h1>Bibliography</h1>
+                <p class="saved-count" id="saved-count">Loading saved references…</p>
+            </div>
+            <a class="button button-primary add-button" href="references.html">Add reference</a>
+        </div>
+
+        <section class="reference-list" id="reference-list" aria-label="Saved references" aria-live="polite">
+        </section>
+
+        <div class="action-row" aria-label="Bibliography actions">
+            <button class="button button-primary" id="generate-citations" type="button">Generate citations</button>
+            <button class="button button-secondary" id="copy-citations" type="button">Copy / export</button>
+        </div>
+
+        <!-- This panel stays hidden until citations are generated or copied. -->
+        <section class="citation-output" id="citation-output" aria-label="Generated citations" hidden>
+            <h2>APA 7 citations</h2>
+            <ol id="citation-list"></ol>
+        </section>
+        <p class="app-status" id="app-status" role="status" aria-live="polite"></p>
+
+        <footer class="page-footer">
+            <p>Presentation demo · sample references</p>
+            <!-- Reset demo restores the original sample references after confirmation. -->
+            <button class="button button-secondary reset-button" id="reset-demo" type="button">Reset demo</button>
+        </footer>
+    </main>
+</body>
+</html>

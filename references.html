@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f2eb">
+    <title>Reference details | Reference Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body class="details-page">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <main id="main-content" class="details-panel">
+        <!-- Shows the user's place in the reference-entry flow. -->
+        <nav class="step-indicator" aria-label="Reference creation progress">
+            <span class="current-step" aria-current="step">2. Review details</span>
+        </nav>
+
+        <h1>Reference details</h1>
+        <p class="details-intro">Enter the details for a new reference. Your bibliography is saved in this browser.</p>
+
+        <!-- Title and author are required; year and publisher are optional citation details. -->
+        <form class="reference-form" id="reference-form">
+            <div class="form-field">
+                <label for="reference-title">Title</label>
+                <input id="reference-title" name="title" type="text" placeholder="Reference title" required>
+            </div>
+
+            <div class="form-field">
+                <label for="reference-author">Author</label>
+                <input id="reference-author" name="author" type="text" placeholder="Last name, First name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="reference-year">Year</label>
+                    <input id="reference-year" name="year" type="text" inputmode="numeric" placeholder="e.g. 2024">
+                </div>
+                <div class="form-field">
+                    <label for="reference-publisher">Publisher</label>
+                    <input id="reference-publisher" name="publisher" type="text" placeholder="Publisher or website">
+                </div>
+            </div>
+
+            <!-- app.js updates this preview as the form fields change. -->
+            <aside class="citation-preview" aria-label="Citation preview in APA 7 format">
+                <span>Citation preview · APA 7</span>
+                <p id="citation-preview-text">Enter a title and author to preview the citation.</p>
+            </aside>
+
+            <div class="save-destination">Save to Design thesis</div>
+
+            <div class="form-actions">
+                <a class="button button-secondary" href="index.html">Cancel</a>
+                <button class="button button-primary" type="submit">Save reference</button>
+            </div>
+            <!-- Validation and storage errors are announced here. -->
+            <p class="app-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+</body>
+</html>
